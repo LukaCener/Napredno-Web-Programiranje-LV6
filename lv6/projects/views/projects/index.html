@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <p>
+      <a href="/projects/new">Dodaj novi projekt</a>
+    </p>
+    <ul>
+      <% projects.forEach(function(project, i) { %>
+        <li>
+          <h3><%= project.nazivProjekta %></h3>
+          <p>Opis: <%= project.opisProjekta %></p>
+          <p>Cijena: <%= project.cijenaProjekta %> kn</p>
+          <p>Datum početka: <%= project.datumPocetka ? project.datumPocetka.toLocaleDateString('hr-HR') : 'Nije postavljen' %></p>
+          <p>Datum završetka: <%= project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString('hr-HR') : 'Nije postavljen' %></p>
+          <p>Obavljeni poslovi: <%= project.obavljeniPoslovi ? project.obavljeniPoslovi.length : 0 %></p>
+          <p>Članovi tima: <%= project.clanoviTima ? project.clanoviTima.length : 0 %></p>
+          <form action="/projects/<%= project._id %>/edit" method="post" enctype="application/x-www-form-urlencoded">
+            <input type="hidden" value="DELETE" name="_method">
+            <button type="submit">Obriši</button>
+          </form>
+          <p>
+            <a href="/projects/<%= project._id %>/edit">Uredi</a>
+          </p>
+          <p>
+            <a href="/projects/<%= project._id %>">Detalji</a>
+          </p>
+          <hr>
+        </li>
+      <% }); %>
+    </ul>
+  </body>
+</html>
+

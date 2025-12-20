@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1>Uredi projekt: <%= project.nazivProjekta %></h1>
+    <form action="/projects/<%= project._id %>/edit" method="post" name="updateproject" enctype="application/x-www-form-urlencoded">
+      <p>Naziv projekta:
+        <input id="inputNazivProjekta" type="text" value="<%= project.nazivProjekta %>" name="nazivProjekta" required>
+      </p>
+      <p>Opis projekta:
+        <textarea id="inputOpisProjekta" name="opisProjekta" rows="4" cols="50"><%= project.opisProjekta %></textarea>
+      </p>
+      <p>Cijena projekta:
+        <input id="inputCijenaProjekta" type="number" value="<%= project.cijenaProjekta %>" name="cijenaProjekta" step="0.01" min="0">
+      </p>
+      <p>Datum početka:
+        <input id="inputDatumPocetka" type="date" value="<%= projectStartDate %>" name="datumPocetka">
+      </p>
+      <p>Datum završetka:
+        <input id="inputDatumZavrsetka" type="date" value="<%= projectEndDate %>" name="datumZavrsetka">
+      </p>
+      <p>Obavljeni poslovi (odvojeno zarezom ili novim redom):
+        <textarea id="inputObavljeniPoslovi" name="obavljeniPoslovi" rows="4" cols="50"><%= project.obavljeniPoslovi ? project.obavljeniPoslovi.join(', ') : '' %></textarea>
+      </p>
+      <p>Članovi tima (odvojeno zarezom ili novim redom):
+        <textarea id="inputClanoviTima" name="clanoviTima" rows="4" cols="50"><%= project.clanoviTima ? project.clanoviTima.join(', ') : '' %></textarea>
+      </p>
+      <p>
+        <input type="hidden" value="PUT" name="_method">
+      </p>
+      <p>
+        <button id="btnSubmit" type="submit">Ažuriraj projekt</button>
+      </p>
+      <p>
+        <a href="/projects/<%= project._id %>">Natrag na detalje</a>
+      </p>
+      <p>
+        <a href="/projects">Natrag na listu projekata</a>
+      </p>
+    </form>
+  </body>
+</html>
+

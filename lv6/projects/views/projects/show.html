@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Projekt: <%= project.nazivProjekta %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1>Projekt: <%= project.nazivProjekta %></h1>
+    <p>Opis projekta: <%= project.opisProjekta %></p>
+    <p>Cijena projekta: <%= project.cijenaProjekta %> kn</p>
+    <p>Datum početka: <%= projectStartDate || 'Nije postavljen' %></p>
+    <p>Datum završetka: <%= projectEndDate || 'Nije postavljen' %></p>
+    
+    <% if (project.obavljeniPoslovi && project.obavljeniPoslovi.length > 0) { %>
+      <h3>Obavljeni poslovi:</h3>
+      <ul>
+        <% project.obavljeniPoslovi.forEach(function(posao, i) { %>
+          <li><%= posao %></li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p>Obavljeni poslovi: Nema unesenih poslova</p>
+    <% } %>
+    
+    <% if (project.clanoviTima && project.clanoviTima.length > 0) { %>
+      <h3>Članovi tima:</h3>
+      <ul>
+        <% project.clanoviTima.forEach(function(clan, i) { %>
+          <li><%= clan %></li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p>Članovi tima: Nema unesenih članova tima</p>
+    <% } %>
+    
+    <p>
+      <a href="/projects/<%= project._id %>/edit">Uredi projekt</a>
+    </p>
+    <p>
+      <a href="/projects">Natrag na listu projekata</a>
+    </p>
+  </body>
+</html>
+

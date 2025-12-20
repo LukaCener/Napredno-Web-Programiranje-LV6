@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <form id="formAddProject" name="addproject" method="post" action="/projects">
+      <p>Naziv projekta: 
+        <input id="inputNazivProjekta" type="text" placeholder="ex. Web aplikacija" name="nazivProjekta" required>
+      </p>
+      <p>Opis projekta: 
+        <textarea id="inputOpisProjekta" name="opisProjekta" placeholder="Opis projekta..." rows="4" cols="50"></textarea>
+      </p>
+      <p>Cijena projekta: 
+        <input id="inputCijenaProjekta" type="number" placeholder="ex. 10000" name="cijenaProjekta" step="0.01" min="0">
+      </p>
+      <p>Datum početka: 
+        <input id="inputDatumPocetka" type="date" name="datumPocetka">
+      </p>
+      <p>Datum završetka: 
+        <input id="inputDatumZavrsetka" type="date" name="datumZavrsetka">
+      </p>
+      <p>Obavljeni poslovi (odvojeno zarezom ili novim redom): 
+        <textarea id="inputObavljeniPoslovi" name="obavljeniPoslovi" placeholder="Zadatak 1, Zadatak 2..." rows="4" cols="50"></textarea>
+      </p>
+      <p>Članovi tima (odvojeno zarezom ili novim redom): 
+        <textarea id="inputClanoviTima" name="clanoviTima" placeholder="Ime Prezime, Ime Prezime..." rows="4" cols="50"></textarea>
+      </p>
+      <p>
+        <button id="btnSubmit" type="submit">Dodaj projekt</button>
+      </p>
+      <p>
+        <a href="/projects">Natrag na listu projekata</a>
+      </p>
+    </form>
+  </body>
+</html>
+
